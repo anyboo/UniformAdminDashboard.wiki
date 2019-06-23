@@ -12,7 +12,7 @@ voice|	是|	string|	需要播报的内容
 door|	是|	Int|	"是否开关门 0：不动作 1：开门 2：关门"
 air|	是|	Int|	"是否开空调电 0：不动作 1：开空调电 2：关闭空调电"
 socket|	是|	Int|	"是否开插座电 0：不动作 1：开插座电 2：关闭插座电"
-
+lamp|	是|	Int|	"是否开室内灯电0：不动作1：开室内灯电2：关闭室内灯电"
 - [ ] request argument
 ```
 http:/weburl/kzzc/scancpuid=xxxx&qrcode=xxx
@@ -27,6 +27,7 @@ http:/weburl/kzzc/scancpuid=xxxx&qrcode=xxx
   “door”: 1,
   “air”: 1,
   “socket”:1
+  “lamp”: 1
 }
 ```
 
@@ -45,7 +46,7 @@ voice|	是|	string|	需要播报的内容
 door|	是|	Int|	"是否开关门0：不动作1：开门2：关门"
 air|	是|	Int|	"是否开空调电0：不动作1：开空调电2：关闭空调电"
 socket|	是|	Int|	"是否开插座电0：不动作1：开插座电2：关闭插座电"
-
+lamp|	是|	Int|	"是否开室内灯电0：不动作1：开室内灯电2：关闭室内灯电"
 - [ ] request argument
 ```
  http:/xxx/heartbeat?cpuid=xxxx
@@ -60,6 +61,7 @@ socket|	是|	Int|	"是否开插座电0：不动作1：开插座电2：关闭插�
   “door”: 1,
   “air”: 1,
   “socket”:1
+  “lamp”: 1
 }
 ```
 
