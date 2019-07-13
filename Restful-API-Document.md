@@ -66,7 +66,7 @@ lamp|	是|	Int|	"是否开室内灯电0：不动作1：开室内灯电2：关闭
 ```
 
 ### 升级检测接口
-> 凌晨2点 定时请求平台 是否有升级
+> 定时发送该检测包至平台 大概1分钟一次，这样就可以由平台进行强制升级（该茶室无人使用时），或者等待凌晨进行升级
 
 type | request | respond | method  
 ---- | ---- | ---- | ----
@@ -76,9 +76,9 @@ version	|是	|string|	当前版本号
 returun||||
 code	|是	|int|	"是否有升级包0：没有1：有升级"
 msg	|是	|string|	请求的结果
-version	|是	|string|	升级版本
-check	|是	|Int|	文件的校验码
-updateUrl|是	|string|	升级包的下载地址
+version	|是	|int|	升级版本
+check	|是	|int|	文件的校验码(该参数待定)
+size    |是	|int|	升级包的大小
 
 - [ ] request argument
 ```
@@ -90,8 +90,46 @@ updateUrl|是	|string|	升级包的下载地址
 {
   “code”: 1,
   “msg”: “请求成功”,
-  “version”: “1.2.3”,
+  “version”:1,
   “check”: 26,
-  “updateUrl”: “http:/xxx/xxxx”,
+  “size”: 25600
 }
+
+```
+
+
+### 获取升级数据接口
+> 获取升级包的数据，以分包的形式进行获取
+
+type | request | respond | method  
+---- | ---- | ---- | ----
+open | http://weburl/updatesize | json | Get
+version	|是	|int|	需要升级的版本号
+offset	|是	|int|	升级文件的偏移值
+returun||||
+code	|是	|int|	"是否成功 0：失败1：成功"
+msg	|是	|string|	请求的结果
+version	|是	|int|	升级包版本
+check	|是	|int|	此数据包的异或校验码（BBC校验）
+size    |是	|int|	该包的大小（基本都是1024大小，最后一包需要计算）
+data	|是	|string| 数据包的内容，每次最大为1024，该数据包需要进行base64加密（该字段必须放到json数据最后一个）
+
+
+- [ ] request argument
+```
+ http:/xxx/updatesize?version=xxxx&offset=xxx
+```
+
+- [ ] respond result
+```json
+{
+  “code”: 1,
+  “msg”: “请求成功”,
+  “version”: 1,
+  “size”: 1024,
+  “check”:50,
+  “size”: “hfuegifegefbheyu------”
+}
+
+
 ```
