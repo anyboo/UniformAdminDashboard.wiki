@@ -37,7 +37,7 @@ http:/weburl/kzzc/scancpuid=xxxx&qrcode=xxx
 
 type | request | respond | method  
 ---- | ---- | ---- | ----
-open | http://weburl/kzzc/heartbeat | json | Get
+open | http://weburl/kzzc/heartbeat | json | Post
 cpuid|	是|	string|	控制单元的唯一识别码 24位
 returun||||
 code|	是|	int|	是否成功请求
