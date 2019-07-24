@@ -15,7 +15,7 @@ socket|	是|	Int|	"是否开插座电 0：不动作 1：开插座电 2：关闭�
 lamp|	是|	Int|	"是否开室内灯电0：不动作1：开室内灯电2：关闭室内灯电"
 - [ ] request argument
 ```
-http:/weburl/kzzc/scancpuid=xxxx&qrcode=xxx
+http:/weburl/kzzc/scan?cpuid=xxxx&qrcode=xxx
 ```
 - [ ] respond result
 ```json
